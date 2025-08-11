@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Passcode Protected Page</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+    .protected { display: none; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+<h2>Enter Passcode</h2>
+<input type="password" id="passInput" placeholder="Enter passcode">
+<button onclick="checkPass()">Unlock</button>
+
+<div id="message1" class="protected">
+  <h1>Secret Message 1</h1>
+  <p>.--. . .-. ....... ..- -. .. - ....... --- ..-. ....... - .. -- . ....... .. ... ....... - .- -.- . -. ....... .- ... ....... - .... . ....... -.. ..- .-. .- - .. --- -. ....... --- ..-. ....... --- -. . ....... .--. --- .. -. - .-.-.- ....... - .... . ....... -.. ..- .-. .- - .. --- -. ....... --- ..-. ....... - .... . ....... -.. .- ... .... ....... .. ... ....... . --.- ..- .- .-.. ....... - --- ....... - .... .-. . . ....... .--. --- .. -. - ... .-.-.- ....... - .... . ....... .--. .- ..- ... . ....... -... . - .-- . . -. ....... . .-.. . -- . -. - ... ....... --- ..-. ....... - .... . ....... ... .- -- . ....... ... .. --. -. ....... .. ... ....... --- -. . ....... .--. --- .. -. - --..-- ....... -... . - .-- . . -. ....... - .... . ....... ... .. --. -. ... ....... .. -. ....... - .... . ....... .-- --- .-. -.. ....... -....- ....... ...-- ....... .--. --- .. -. - ... --..-- ....... -... . - .-- . . -. ....... .-- --- .-. -.. ... ....... -....- ....... --... ....... .--. --- .. -. - ... .-.-.-</p>
+</div>
+
+<div id="message2" class="protected">
+  <h1>Secret Message 2</h1>
+  <p>passcode 123, tell this to danny</p>
+</div>
+
+<script>
+function checkPass() {
+    const pass = document.getElementById("passInput").value;
+
+    if (pass === "I don't like the snow") {
+        document.getElementById("message1").style.display = "block";
+        document.getElementById("message2").style.display = "none";
+    } 
+    else if (pass === ""Your best nightmare") {
+        document.getElementById("message2").style.display = "block";
+        document.getElementById("message1").style.display = "none";
+    } 
+    else {
+        alert("Wrong passcode!");
+        document.getElementById("message1").style.display = "none";
+        document.getElementById("message2").style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
